@@ -16,8 +16,8 @@ const (
 	OutputPrefix = "output-prefix"
 
 	// These measurements discovered by just printing on my printer and measuring the gap
-	DefaultMaxImageLongSide = 10.625
-	DefaultMaxImageShortSide = 8.125
+	DefaultMaxImageLongSide = 10.5
+	DefaultMaxImageShortSide = 8.0
 	DefaultPixelsPerInch = 100
 	DefaultOutputPrefix = "img"
 )
