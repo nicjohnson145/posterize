@@ -10,16 +10,19 @@ import (
 const (
 	Debug = "debug"
 
-	MaxImageLongSide = "max-paper-long-side"
+	MaxImageLongSide  = "max-paper-long-side"
 	MaxImageShortSide = "max-paper-short-side"
-	PixelsPerInch = "pixels-per-inch"
-	OutputPrefix = "output-prefix"
+	PixelsPerInch     = "pixels-per-inch"
+	OutputPrefix      = "output-prefix"
+	NoGrid            = "no-grid"
+	GridSize          = "grid-size"
 
 	// These measurements discovered by just printing on my printer and measuring the gap
-	DefaultMaxImageLongSide = 10.5
+	DefaultMaxImageLongSide  = 10.5
 	DefaultMaxImageShortSide = 8.0
-	DefaultPixelsPerInch = 100
-	DefaultOutputPrefix = "img"
+	DefaultPixelsPerInch     = 100
+	DefaultOutputPrefix      = "img"
+	DefaultNoGrid            = false
 )
 
 func InitializeConfig(cmd *cobra.Command) error {

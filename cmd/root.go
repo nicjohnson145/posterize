@@ -66,11 +66,13 @@ func Root() *cobra.Command {
 		},
 	}
 	rootCmd.PersistentFlags().BoolP(config.Debug, "d", false, "Enable debug logging")
+
 	rootCmd.Flags().Float64P(config.MaxImageLongSide, "l", config.DefaultMaxImageLongSide, "The max value in inches that a sub-image should try to occupy, relative to the long side of a piece of paper")
 	rootCmd.Flags().Float64P(config.MaxImageShortSide, "s", config.DefaultMaxImageShortSide, "The max value in inches that a sub-image should try to occupy, relative to the short side of a piece of paper")
 	rootCmd.Flags().Float64P(config.PixelsPerInch, "p", config.DefaultPixelsPerInch, "The number of pixels per inch the source image has")
 	rootCmd.Flags().StringP(config.OutputPrefix, "o", config.DefaultOutputPrefix, "The prefix each sub image should get when written out")
 
+	rootCmd.Flags().BoolP(config.NoGrid, "g", config.DefaultNoGrid, "Disable drawing a grid over the image before slicing")
 
 	rootCmd.AddCommand(
 		versionCmd(),
