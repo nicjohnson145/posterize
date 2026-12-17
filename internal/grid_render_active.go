@@ -7,24 +7,22 @@ import (
 	"math"
 )
 
-type GridRendererConfig struct {
+type GridRendererActiveConfig struct {
 	GridSize      int
-	//LineThickness int
 }
 
-func NewGridRenderer(conf GridRendererConfig) *GridRenderer {
-	return &GridRenderer{
+func NewGridRendererActive(conf GridRendererActiveConfig) *GridRendererActive {
+	return &GridRendererActive{
 		gridSize:      conf.GridSize,
-		//lineThickness: conf.LineThickness,
 	}
 }
 
-type GridRenderer struct {
+type GridRendererActive struct {
 	gridSize      int
 	//lineThickness int
 }
 
-func (g *GridRenderer) RenderGrid(ctx context.Context, img *image.NRGBA) error {
+func (g *GridRendererActive) RenderGrid(ctx context.Context, img *image.NRGBA) error {
 	if g.gridSize == 0 {
 		return nil
 	}

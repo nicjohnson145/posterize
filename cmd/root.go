@@ -1,8 +1,7 @@
 package cmd
 
 import (
-	"fmt"
-	"image/png"
+	"image"
 	"os"
 
 	"github.com/nicjohnson145/posterize/config"
@@ -25,41 +24,30 @@ func Root() *cobra.Command {
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			log := config.InitLogger()
+			ctx := cmd.Context()
 
-			slicer := internal.NewSlicer(internal.SlicerConfig{
-				Logger: log,
-				PixelsPerInch: viper.GetFloat64(config.PixelsPerInch),
-				MaxPageLongSide: viper.GetFloat64(config.MaxImageLongSide),
-				MaxPageShortSide: viper.GetFloat64(config.MaxImageShortSide),
+			// configure the grid renderer
+			gridRenderer := internal.NewGridRenderer(internal.GridRendererOpts{
+				Enabled:  !viper.GetBool(config.NoGrid),
+				GridSize: viper.GetInt(config.GridSize),
 			})
 
+			// load the source
 			content, err := os.ReadFile(args[0])
 			if err != nil {
 				log.Err(err).Str("path", args[0]).Msg("error reading input file")
 				return err
 			}
-
-			images, err := slicer.Slice(content)
+			contentImage, err := internal.ImageFromBytes(ctx, content)
 			if err != nil {
-				log.Err(err).Msg("error slicing image")
+				log.Err(err).Msg("error decoding image")
 				return err
 			}
 
-			log.Debug().Msg("writing images")
-			for i, img := range images {
-				name := fmt.Sprintf("%v-%02d.png", viper.GetString(config.OutputPrefix), i)
-				f, err := os.Create(name)
-				if err != nil {
-					log.Err(err).Str("name", name).Msg("error creating output file")
-					return err
-				}
-				defer f.Close()
-
-				err = png.Encode(f, img)
-				if err != nil {
-					log.Err(err).Msg("error encoding to png")
-					return err
-				}
+			// render a grid on it
+			if err := gridRenderer.RenderGrid(ctx, contentImage.(*image.NRGBA)); err != nil {
+				log.Err(err).Msg("error rendering grid")
+				return err
 			}
 
 			return nil
@@ -72,7 +60,8 @@ func Root() *cobra.Command {
 	rootCmd.Flags().Float64P(config.PixelsPerInch, "p", config.DefaultPixelsPerInch, "The number of pixels per inch the source image has")
 	rootCmd.Flags().StringP(config.OutputPrefix, "o", config.DefaultOutputPrefix, "The prefix each sub image should get when written out")
 
-	rootCmd.Flags().BoolP(config.NoGrid, "g", config.DefaultNoGrid, "Disable drawing a grid over the image before slicing")
+	rootCmd.Flags().Bool(config.NoGrid, config.DefaultNoGrid, "Disable drawing a grid over the image before slicing")
+	rootCmd.Flags().Int(config.GridSize, config.DefaultGridSize, "Size of grid squares, in pixels")
 
 	rootCmd.AddCommand(
 		versionCmd(),

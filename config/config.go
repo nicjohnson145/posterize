@@ -23,6 +23,7 @@ const (
 	DefaultPixelsPerInch     = 100
 	DefaultOutputPrefix      = "img"
 	DefaultNoGrid            = false
+	DefaultGridSize          = 100
 )
 
 func InitializeConfig(cmd *cobra.Command) error {

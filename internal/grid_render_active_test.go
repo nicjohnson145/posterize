@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestGridRenderer(t *testing.T) {
+func TestGridRendererActive(t *testing.T) {
 	t.Run("visual smokes", func(t *testing.T) {
 		ctx := context.Background()
 
@@ -22,10 +22,15 @@ func TestGridRenderer(t *testing.T) {
 
 		rgbImg := img.(*image.NRGBA)
 
-		renderer := NewGridRenderer(GridRendererConfig{
+		renderer := NewGridRendererActive(GridRendererActiveConfig{
 			GridSize: 100,
 		})
 		require.NoError(t, renderer.RenderGrid(ctx, rgbImg))
+
+		// comment out to visually nspect
+		t.Cleanup(func() {
+			os.Remove("grid-Tower_Of_Evocation.png")
+		})
 
 		fl, err := os.Create("grid-Tower_Of_Evocation.png")
 		require.NoError(t, err)
